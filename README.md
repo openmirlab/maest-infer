@@ -1,12 +1,9 @@
 # maest-infer
 
-> **Current installation:** `pip install "maest-infer @ git+https://github.com/openmirlab/maest-infer.git"`
-> OpenMIRLab no longer publishes new versions to PyPI. Any existing PyPI releases are historical snapshots.
+Inference-only package for [MAEST](https://github.com/palonso/maest) (Music Audio Efficient Spectrogram Transformer).
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
-
-Inference-only package for [MAEST](https://github.com/palonso/maest) (Music Audio Efficient Spectrogram Transformer).
 
 ---
 
@@ -309,6 +306,12 @@ concentrates in the lowest mel bands and edge frames).
 
 ---
 
+## Related Projects
+
+- [MAEST](https://github.com/palonso/maest) - Original research repository with training code
+- [PaSST](https://github.com/kkoutini/PaSST) - Patchout faSt Spectrogram Transformer (base architecture)
+- [Essentia](https://essentia.upf.edu/models.html#maest) - MAEST models in Essentia
+
 ## What this project will NEVER bundle
 
 None of the pretrained checkpoints are committed to this repository or
@@ -394,9 +397,3 @@ For bugs and feature requests, please open an issue on
 [GitHub](https://github.com/openmirlab/maest-infer/issues).
 
 ---
-
-## Related Projects
-
-- [MAEST](https://github.com/palonso/maest) - Original research repository with training code
-- [PaSST](https://github.com/kkoutini/PaSST) - Patchout faSt Spectrogram Transformer (base architecture)
-- [Essentia](https://essentia.upf.edu/models.html#maest) - MAEST models in Essentia
