@@ -40,14 +40,13 @@ never echo an unrelated packaged default hash.
 
 Verification: `PYTHONPATH=src .venv/bin/python -m pytest -q`. The historical
 bit-exact fixture can skip on a different torch build; preserve a separate
-current-environment before/after raw-output comparison for this branch. The
-pre-registered experiment is in
-`docs/blueprints/plans/2026-09-29-genre-analysis-probe.md`; disposable harness,
-decoded local audio and raw JSON live outside the repo at
-`/tmp/maest-genre-probe-20260929/`. Run its `probe.py` from this repo with
-`PYTHONPATH=src .venv/bin/python /tmp/maest-genre-probe-20260929/probe.py` when
-that local harness is available. Findings record the exact environment and
-limits; successful execution does not certify genre accuracy.
+current-environment before/after raw-output comparison for numerical changes.
+`tests/test_genre_api.py` covers the genre task contract;
+`tests/test_session_contract.py` covers lifecycle behavior. Successful execution
+does not certify genre accuracy. Before continuing project work, resolve this
+checkout through the machine-local Shape workspace registry and read its
+connected records for retained probe evidence, environment limits and decisions.
+The historical experiment is also recoverable from Git history.
 
 The public `openmirlab-skills/plugins/mir/CLAUDE.md` capability row was inspected:
 it already routes music classification to this package. Its capability row must describe genre/subgenre ranking rather than mood or
