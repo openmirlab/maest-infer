@@ -265,9 +265,9 @@ a 5-second hop does not imply precise 5-second genre-change localization.
 No interpolation, smoothing, silence removal, or partial-success fallback is applied.
 
 The existing ready-only lifecycle also applies to `classify`: load first;
-release permits reload; close is terminal. Numerical and runtime probe evidence
-is recorded under `docs/blueprints/`; classification accuracy is not established
-by successful execution alone.
+release permits reload; close is terminal. Package tests cover genre input,
+windowing, aggregation, and lifecycle contracts; successful execution alone does
+not establish classification accuracy.
 
 ## Available Models
 
@@ -340,6 +340,10 @@ uv run python tools/check_weights_liveness.py          # HEAD every checkpoint U
 
 See [CLAUDE.md](CLAUDE.md) for the module layout (post-refactor file split),
 the file-header convention, and what was deliberately left untouched.
+
+Maintainer working records resolve through the machine-local Shape workspace
+registry. Resolve this checkout and read its connected project before continuing
+planned work; package tests and this README retain the callable behavior contract.
 
 ---
 
