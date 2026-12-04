@@ -20,8 +20,9 @@ function.
 **maest-infer** is a lightweight, dependency-minimal repackaging focused
 solely on inference: no training code, no Sacred, no TensorBoard, and no
 `timm` (the one code path MAEST's inference actually exercises is vendored
-directly — see [CLAUDE.md](CLAUDE.md)). It wraps the 10 pretrained
-checkpoint variants behind a single `get_maest(arch=...)` entry point, and
+directly — see [CLAUDE.md](CLAUDE.md)). It wraps eight pretrained MAEST
+variants behind `get_maest(arch=...)`; the checkpoint catalog also records the
+PaSST and DeiT initialization artifacts used by upstream. The inference path
 has been verified bit-identical to upstream (see
 [Verification](#verification) below).
 
@@ -61,9 +62,10 @@ If you use MAEST in your research, **please cite the original paper**:
 
 - **Dependency-minimal**: no `timm`, no Essentia, no Sacred/TensorBoard —
   just `torch`, `torchaudio`, and `numpy`.
-- **10 pretrained checkpoint variants**: 5s/10s/20s/30s input lengths, 400-
+- **Eight pretrained MAEST variants**: 5s/10s/20s/30s input lengths, 400-
   or 519-label Discogs genre taxonomies, multiple init strategies (PaSST
-  weights, DeiT weights, from-scratch, teacher-student).
+  weights, DeiT weights, from-scratch, teacher-student). The ten-entry checkpoint
+  catalog includes these eight plus the PaSST and DeiT initialization artifacts.
 - **Single entry point**: `get_maest(arch=...)` behind which all
   checkpoint-specific loading/adaptation logic lives.
 - **Checkpoint integrity checking**: every download is verified against a
@@ -75,7 +77,7 @@ If you use MAEST in your research, **please cite the original paper**:
 
 **In scope:**
 
-- Loading any of the 10 documented pretrained checkpoint variants and
+- Loading any of the eight documented pretrained MAEST variants and
   running inference (`model(audio)` → logits + embeddings,
   `model.predict_labels(audio)` → labelled activations).
 - Automatic, SHA-256-verified checkpoint download and caching.
@@ -173,7 +175,8 @@ The additive task API returns ranked Discogs styles for a selected segment, a
 whole track, or a time curve. It currently requires
 `discogs-maest-30s-pw-129e-519l`; the legacy `MAESTSession` default remains
 unchanged. Existing `get_maest`, `infer`, and `predict_labels` behavior is preserved.
-This branch API has not been released or certified for hosted service use.
+This additive API is available in the current Git source; it has not been
+certified for hosted service use.
 
 ```python
 import numpy as np
@@ -315,7 +318,7 @@ concentrates in the lowest mel bands and edge frames).
 ## What this project will NEVER bundle
 
 None of the pretrained checkpoints are committed to this repository or
-bundled in the PyPI package. All model checkpoints are hosted on
+bundled in built wheels or source distributions. Model checkpoints are hosted on
 [GitHub Releases](https://github.com/palonso/MAEST/releases) (plus one
 PaSST and one DeiT checkpoint from their respective upstream hosts — see
 [Acknowledgments](#acknowledgments)) and downloaded automatically on first

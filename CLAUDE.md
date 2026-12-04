@@ -5,8 +5,9 @@
 maest-infer is an inference-only repackaging of [MAEST](https://github.com/palonso/maest)
 (Music Audio Efficient Spectrogram Transformer, Alonso-Jimenez et al., ISMIR
 2023) -- no training code, no Essentia dependency at inference time. It wraps
-10 pretrained checkpoint variants (5s/10s/20s/30s inputs, 400 or 519 Discogs
-labels) behind a single `get_maest(arch=...)` entry point. See README.md for
+eight pretrained MAEST variants (5s/10s/20s/30s inputs, 400 or 519 Discogs
+labels) behind `get_maest(arch=...)`. The ten-entry checkpoint catalog additionally
+records the PaSST and DeiT initialization artifacts. See README.md for
 the public API and the model table.
 
 ## Experimental genre task API
