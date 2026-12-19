@@ -88,8 +88,8 @@ markers = [
 ]
 addopts = "-m 'not network'"
 
-[tool.uv]
-dev-dependencies = [
+[dependency-groups]
+dev = [
     "pytest>=8.0",
     "requests>=2.31",
 ]

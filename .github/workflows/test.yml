@@ -5,16 +5,11 @@ name: Test
 # Release and pinned to Python 3.10 only, so ordinary pushes/PRs got zero CI
 # signal even though pyproject.toml's classifiers claim 3.10-3.13 support.
 #
-# Dependency install: this repo declares dev deps via the LEGACY
-# `[tool.uv] dev-dependencies` list (pytest, requests), not
-# `[project.optional-dependencies]` or a PEP-735 `[dependency-groups]` table.
-# `uv sync` picks up legacy dev-dependencies automatically -- no `--extra dev`
-# / `--group dev` needed here, unlike larsnet-infer/adtof-infer's
-# optional-dependencies-based `uv sync --extra dev`. Verified empirically: a
-# bare `uv sync --python <version>` installs pytest+requests on every matrix
-# leg. (publish.yml's `uv run --with pytest python -m pytest -q` invocation
-# adds pytest a second time via `--with` -- harmless belt-and-suspenders, not
-# load-bearing, since pytest is already present from `uv sync`.)
+# Dependency install: this repo declares dev deps (pytest, requests) in the
+# PEP-735 `[dependency-groups]` `dev` group, which `uv sync` installs by
+# default -- no `--extra dev` / `--group dev` needed here, unlike
+# larsnet-infer/adtof-infer's optional-dependencies-based `uv sync --extra dev`.
+# (publish.yml's `uv run --with pytest` adds pytest a second time -- harmless.)
 #
 # Matrix: all four versions verified independently green (fresh `uv sync` +
 # full `pytest -v` run per version, no reused venv) before being added here.
@@ -44,7 +39,7 @@ jobs:
       - name: Set up Python ${{ matrix.python-version }}
         run: uv python install ${{ matrix.python-version }}
 
-      - name: Install dependencies (legacy [tool.uv] dev-dependencies, no --extra needed)
+      - name: Install dependencies (dev dependency group, installed by default)
         run: uv sync --python ${{ matrix.python-version }}
 
       - name: Run tests (network-marked tests deselected; bit-exact regression self-skips off its recording torch build)
